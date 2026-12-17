@@ -1,0 +1,177 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="10 ta amalik kankulyator"/>
+        <attribute name="authors" value="Gulixon"/>
+        <attribute name="about" value="Flowgorithm 10 ta amalli kalkulyator"/>
+        <attribute name="saved" value="2026-12-17 03:24:55 &#1058;&#1050;"/>
+        <attribute name="created" value="R3VsaXhvbjtERVNLVE9QLUxHVjdEN0o7MjAyNi0xMi0xNzsiMTQ6NDE6MDAgIjszMDAw"/>
+        <attribute name="edited" value="R3VsaXhvbjtERVNLVE9QLUxHVjdEN0o7MjAyNi0xMi0xNzsiMTQ6NDE6MDAgIjsxOzMxMDA="/>
+        <attribute name="edited" value="VXNlcjtERVNLVE9QLTI5VjkyTDg7MjAyNi0xMi0xNzswMzoyNDo1NSDQotCaOzE7NDc3Mw=="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="a, b, natija" type="Real" array="False" size=""/>
+            <declare name="amal" type="String" array="False" size=""/>
+            <declare name="i, nInt, aInt, bInt, divNat, modNat" type="Integer" array="False" size=""/>
+            <output expression="&quot;Birinchi sonningizni kiriting:&quot;" newline="True"/>
+            <input variable="a"/>
+            <output expression="&quot;Amalni tanlang: +, -, *, /, ^, sqrt, !, div, mod, %&quot;" newline="True"/>
+            <input variable="amal"/>
+            <if expression="amal == &quot;+&quot;">
+                <then>
+                    <output expression="&quot;Ikkinchi sonningizni kiriting:&quot;" newline="True"/>
+                    <input variable="b"/>
+                    <assign variable="natija" expression="a + b"/>
+                    <output expression="&quot;natija: &quot; &amp; natija" newline="True"/>
+                </then>
+                <else>
+                    <if expression="amal == &quot;-&quot;">
+                        <then>
+                            <output expression="&quot;Ikkinchi sonningizni kiriting:&quot;" newline="True"/>
+                            <input variable="b"/>
+                            <assign variable="natija" expression="a - b"/>
+                            <output expression="&quot;natija: &quot; &amp; natija" newline="True"/>
+                        </then>
+                        <else>
+                            <if expression="amal == &quot;*&quot;">
+                                <then>
+                                    <output expression="&quot;Ikkinchi sonningizni kiriting:&quot;" newline="True"/>
+                                    <input variable="b"/>
+                                    <assign variable="natija" expression="a * b"/>
+                                    <output expression="&quot;natija: &quot; &amp; natija" newline="True"/>
+                                </then>
+                                <else>
+                                    <if expression="amal == &quot;/&quot;">
+                                        <then>
+                                            <output expression="&quot;Ikkinchi sonningizni kiriting:&quot;" newline="True"/>
+                                            <input variable="b"/>
+                                            <if expression="b == 0">
+                                                <then>
+                                                    <output expression="&quot;Xatolik yuz berdi! Sonni 0 ga bolib bolmaydi&quot;" newline="True"/>
+                                                </then>
+                                                <else>
+                                                    <assign variable="natija" expression="a / b"/>
+                                                    <output expression="&quot;natija: &quot; &amp; natija" newline="True"/>
+                                                </else>
+                                            </if>
+                                        </then>
+                                        <else>
+                                            <if expression="amal == &quot;^&quot;">
+                                                <then>
+                                                    <output expression="&quot;Darajani (n, butun va n &gt;= 0) kiriting:&quot;" newline="True"/>
+                                                    <input variable="b"/>
+                                                    <if expression="b &lt; 0 Or Int(b) != b">
+                                                        <then>
+                                                            <output expression="&quot;Xatolik yuz berdi! Daraja butun va manfiy bolmasligi kerak&quot;" newline="True"/>
+                                                        </then>
+                                                        <else>
+                                                            <assign variable="nInt" expression="Int(b)"/>
+                                                            <assign variable="natija" expression="1"/>
+                                                            <for variable="i" start="1" end="nInt" direction="inc" step="1">
+                                                                <assign variable="natija" expression="natija * a"/>
+                                                            </for>
+                                                            <output expression="&quot;natija: &quot; &amp; natija" newline="True"/>
+                                                        </else>
+                                                    </if>
+                                                </then>
+                                                <else>
+                                                    <if expression="amal == &quot;sqrt&quot;">
+                                                        <then>
+                                                            <if expression="a &lt; 0">
+                                                                <then>
+                                                                    <output expression="&quot;Xatolik yuz berdi! Manfiy sondan ildiz chiqmaydi&quot;" newline="True"/>
+                                                                </then>
+                                                                <else>
+                                                                    <assign variable="natija" expression="Sqrt(a)"/>
+                                                                    <output expression="&quot;natija: &quot; &amp; natija" newline="True"/>
+                                                                </else>
+                                                            </if>
+                                                        </then>
+                                                        <else>
+                                                            <if expression="amal == &quot;!&quot;">
+                                                                <then>
+                                                                    <if expression="a &lt; 0 Or a &gt; 20 Or Int(a) != a">
+                                                                        <then>
+                                                                            <output expression="&quot;Xatolik yuz berdi! Son 0 dan 20 gacha butun bolishi kerak&quot;" newline="True"/>
+                                                                        </then>
+                                                                        <else>
+                                                                            <assign variable="nInt" expression="Int(a)"/>
+                                                                            <assign variable="natija" expression="1"/>
+                                                                            <assign variable="i" expression="1"/>
+                                                                            <while expression="i &lt;= nInt">
+                                                                                <assign variable="natija" expression="natija * i"/>
+                                                                                <assign variable="i" expression="i + 1"/>
+                                                                            </while>
+                                                                            <output expression="&quot;natija: &quot; &amp; natija" newline="True"/>
+                                                                        </else>
+                                                                    </if>
+                                                                </then>
+                                                                <else>
+                                                                    <if expression="amal == &quot;div&quot;">
+                                                                        <then>
+                                                                            <output expression="&quot;Ikkinchi sonningizni kiriting:&quot;" newline="True"/>
+                                                                            <input variable="b"/>
+                                                                            <if expression="b == 0 Or Int(a) != a Or Int(b) != b">
+                                                                                <then>
+                                                                                    <output expression="&quot;Xatolik yuz berdi! Ikkalasi butun va b != 0 bolishi kerak&quot;" newline="True"/>
+                                                                                </then>
+                                                                                <else>
+                                                                                    <assign variable="aInt" expression="Int(a)"/>
+                                                                                    <assign variable="bInt" expression="Int(b)"/>
+                                                                                    <assign variable="divNat" expression="Int(aInt / bInt)"/>
+                                                                                    <output expression="&quot;natija (div): &quot; &amp; divNat" newline="True"/>
+                                                                                </else>
+                                                                            </if>
+                                                                        </then>
+                                                                        <else>
+                                                                            <if expression="amal == &quot;mod&quot;">
+                                                                                <then>
+                                                                                    <output expression="&quot;Ikkinchi sonningizni kiriting:&quot;" newline="True"/>
+                                                                                    <input variable="b"/>
+                                                                                    <if expression="b == 0 Or Int(a) != a Or Int(b) != b">
+                                                                                        <then>
+                                                                                            <output expression="&quot;Xatolik yuz berdi! Ikkalasi butun va b != 0 bolishi kerak&quot;" newline="True"/>
+                                                                                        </then>
+                                                                                        <else>
+                                                                                            <assign variable="aInt" expression="Int(a)"/>
+                                                                                            <assign variable="bInt" expression="Int(b)"/>
+                                                                                            <assign variable="modNat" expression="aInt % bInt"/>
+                                                                                            <output expression="&quot;natija (mod): &quot; &amp; modNat" newline="True"/>
+                                                                                        </else>
+                                                                                    </if>
+                                                                                </then>
+                                                                                <else>
+                                                                                    <if expression="amal == &quot;%&quot;">
+                                                                                        <then>
+                                                                                            <output expression="&quot;Foiz (p) ni kiriting:&quot;" newline="True"/>
+                                                                                            <input variable="b"/>
+                                                                                            <assign variable="natija" expression="a * b / 100"/>
+                                                                                            <output expression="&quot;natija: &quot; &amp; natija" newline="True"/>
+                                                                                        </then>
+                                                                                        <else>
+                                                                                            <output expression="&quot;Notogri amal kiritilgan&quot;" newline="True"/>
+                                                                                        </else>
+                                                                                    </if>
+                                                                                </else>
+                                                                            </if>
+                                                                        </else>
+                                                                    </if>
+                                                                </else>
+                                                            </if>
+                                                        </else>
+                                                    </if>
+                                                </else>
+                                            </if>
+                                        </else>
+                                    </if>
+                                </else>
+                            </if>
+                        </else>
+                    </if>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>
